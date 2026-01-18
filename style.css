@@ -1,0 +1,1979 @@
+/* ESTILOS CSS PARA EL EDITOR DE TEXTO RICO */
+
+/* ═══════════════════════════════════════════════════════════════════════════ */
+/* DEFINICIÓN DE VARIABLES - TEMAS MEJORADOS                                   */
+/* ═══════════════════════════════════════════════════════════════════════════ */
+
+/* TEMA: Light (Claro) - Mejorado con acentos azul-violeta */
+:root {
+    --bg-color: #f0f2f5;
+    --editor-bg-color: #ffffff;
+    --text-color: #1a1a2e;
+    --border-color: #e1e4e8;
+    --menu-bg-color: #ffffff;
+    --menu-hover-bg-color: #e8f0fe;
+    --dropdown-bg-color: #ffffff;
+    --dropdown-hover-bg-color: #f0f4ff;
+    --dropdown-text-color: #1a1a2e;
+    --dropdown-shortcut-text-color: #6b7280;
+    --icon-color: #5865f2;
+    --separator-color: #e1e4e8;
+    --modal-bg-color: #ffffff;
+    --modal-header-bg-color: #fafbfc;
+    --modal-footer-bg-color: #fafbfc;
+    --modal-overlay-bg-color: rgba(0, 0, 0, 0.5);
+    --button-primary-bg-color: #5865f2;
+    --button-primary-text-color: #ffffff;
+    --ruler-bg-color: #fafbfc;
+    --ruler-text-color: #6b7280;
+    --ruler-mark-1-color: #d1d5db;
+    --ruler-mark-2-color: #9ca3af;
+    --ruler-mark-3-color: #6b7280;
+    --indent-marker-bg-color: #5865f2;
+    --indent-marker-border-color: #4752c4;
+    --accent-color: #5865f2;
+    --accent-hover: #4752c4;
+    --shadow-color: rgba(88, 101, 242, 0.15);
+}
+
+/* TEMA: Dark (Oscuro) - Mejorado con tonos púrpura y mejor legibilidad */
+[data-theme="dark"] {
+    --bg-color: #0d1117;
+    --editor-bg-color: #161b22;
+    --text-color: #e6edf3;
+    --border-color: #30363d;
+    --menu-bg-color: #161b22;
+    --menu-hover-bg-color: #21262d;
+    --dropdown-bg-color: #1c2128;
+    --dropdown-hover-bg-color: #2d333b;
+    --dropdown-text-color: #e6edf3;
+    --dropdown-shortcut-text-color: #8b949e;
+    --icon-color: #a78bfa;
+    --separator-color: #30363d;
+    --modal-bg-color: #161b22;
+    --modal-header-bg-color: #21262d;
+    --modal-footer-bg-color: #21262d;
+    --modal-overlay-bg-color: rgba(0, 0, 0, 0.8);
+    --button-primary-bg-color: #8b5cf6;
+    --button-primary-text-color: #ffffff;
+    --ruler-bg-color: #161b22;
+    --ruler-text-color: #8b949e;
+    --ruler-mark-1-color: #30363d;
+    --ruler-mark-2-color: #484f58;
+    --ruler-mark-3-color: #6e7681;
+    --indent-marker-bg-color: #8b5cf6;
+    --indent-marker-border-color: #7c3aed;
+    --accent-color: #8b5cf6;
+    --accent-hover: #7c3aed;
+    --shadow-color: rgba(139, 92, 246, 0.2);
+}
+
+[data-theme="dark"] .menu-button:hover {
+    color: #e6edf3;
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .editor-container {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* TEMA: Windows XP - Mejorado con más degradados clásicos y estilo 3D */
+[data-theme="xp"] {
+    --bg-color: #235fd7;
+    --editor-bg-color: #ffffff;
+    --text-color: #000000;
+    --border-color: #0054e3;
+    --menu-bg-color: linear-gradient(180deg, #fafafa 0%, #ece9d8 100%);
+    --menu-hover-bg-color: #316ac5;
+    --dropdown-bg-color: #ffffff;
+    --dropdown-hover-bg-color: #316ac5;
+    --dropdown-text-color: #000000;
+    --dropdown-shortcut-text-color: #666666;
+    --icon-color: #1c5fb0;
+    --separator-color: #aca899;
+    --modal-bg-color: #ece9d8;
+    --modal-header-bg-color: linear-gradient(180deg, #0a58ca 0%, #0043a8 50%, #0054e3 100%);
+    --modal-footer-bg-color: #ece9d8;
+    --button-primary-bg-color: #2e6dcf;
+    --button-primary-text-color: #ffffff;
+    --ruler-bg-color: #f5f4f0;
+    --ruler-text-color: #666666;
+    --ruler-mark-1-color: #aca899;
+    --ruler-mark-2-color: #8e8b7e;
+    --ruler-mark-3-color: #666666;
+    --indent-marker-bg-color: #2e6dcf;
+    --indent-marker-border-color: #003c74;
+}
+
+[data-theme="xp"] body {
+    font-family: 'Tahoma', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #235fd7 0%, #1f4eb5 50%, #0a3a9d 100%);
+}
+
+[data-theme="xp"] .menu-bar {
+    background: linear-gradient(180deg, #fafafa 0%, #ece9d8 100%);
+    border-bottom: 1px solid #aca899;
+}
+
+[data-theme="xp"] .menu-button:hover,
+[data-theme="xp"] .dropdown-item:hover {
+    color: #ffffff;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="xp"] .dropdown-menu {
+    border: 1px solid #666;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="xp"] .modal-header h2,
+[data-theme="xp"] .modal-header .close-button {
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="xp"] .modal-header {
+    background: linear-gradient(180deg, #0a58ca 0%, #0043a8 50%, #0054e3 100%);
+    border-radius: 6px 6px 0 0;
+}
+
+[data-theme="xp"] .toolbar-button,
+[data-theme="xp"] .modal-btn {
+    background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+    border: 1px solid #003c74;
+    box-shadow: inset -1px -1px 0px #808080, inset 1px 1px 0px #ffffff, 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="xp"] .toolbar-button:hover,
+[data-theme="xp"] .modal-btn:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f4f0 100%);
+}
+
+[data-theme="xp"] .toolbar-button:active,
+[data-theme="xp"] .modal-btn:active {
+    box-shadow: inset 1px 1px 0px #808080, inset -1px -1px 0px #ffffff;
+}
+
+[data-theme="xp"] .toolbar {
+    background: linear-gradient(180deg, #fafafa 0%, #ece9d8 100%);
+}
+
+[data-theme="xp"] .editor-container {
+    border: 2px solid #0054e3;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="xp"] .status-bar {
+    background: linear-gradient(180deg, #ece9d8 0%, #d4d0c8 100%);
+    border-top: 1px solid #aca899;
+}
+
+/* TEMA: Aero Linux (Glassmorphism) - Mejorado con efectos premium */
+[data-theme="aero"] {
+    --bg-color: #0f0f1a;
+    --editor-bg-color: rgba(15, 15, 25, 0.85);
+    --text-color: #f0f0f5;
+    --border-color: rgba(255, 255, 255, 0.15);
+    --menu-bg-color: rgba(20, 20, 35, 0.7);
+    --menu-hover-bg-color: rgba(100, 150, 255, 0.4);
+    --dropdown-bg-color: rgba(20, 20, 35, 0.9);
+    --dropdown-hover-bg-color: rgba(80, 130, 255, 0.3);
+    --dropdown-text-color: #f0f0f5;
+    --dropdown-shortcut-text-color: #8b8b9e;
+    --icon-color: #64b5f6;
+    --separator-color: rgba(255, 255, 255, 0.1);
+    --modal-bg-color: rgba(25, 25, 40, 0.9);
+    --modal-header-bg-color: rgba(30, 30, 50, 0.8);
+    --modal-footer-bg-color: rgba(30, 30, 50, 0.8);
+    --modal-overlay-bg-color: rgba(0, 0, 0, 0.7);
+    --button-primary-bg-color: rgba(80, 130, 255, 0.8);
+    --button-primary-text-color: #ffffff;
+    --ruler-bg-color: rgba(20, 20, 35, 0.6);
+    --ruler-text-color: #8b8b9e;
+    --ruler-mark-1-color: rgba(255, 255, 255, 0.1);
+    --ruler-mark-2-color: rgba(255, 255, 255, 0.2);
+    --ruler-mark-3-color: rgba(255, 255, 255, 0.3);
+    --indent-marker-bg-color: #64b5f6;
+    --indent-marker-border-color: #42a5f5;
+}
+
+[data-theme="aero"] body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1a 100%);
+    background-image: url('fondos-temas/aereolinux.png');
+    background-size: cover;
+    background-attachment: fixed;
+    background-blend-mode: overlay;
+}
+
+[data-theme="aero"] .menu-bar,
+[data-theme="aero"] .toolbar {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="aero"] .dropdown-menu {
+    backdrop-filter: blur(25px) saturate(200%);
+    -webkit-backdrop-filter: blur(25px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="aero"] .modal-content {
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="aero"] .editor-container {
+    background: rgba(15, 15, 25, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="aero"] .editor {
+    background-color: var(--editor-bg-color);
+}
+
+[data-theme="aero"] .menu-button:hover,
+[data-theme="aero"] .dropdown-item:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(100, 181, 246, 0.5);
+}
+
+[data-theme="aero"] .toolbar-button:hover {
+    background: rgba(100, 150, 255, 0.2);
+    box-shadow: 0 0 15px rgba(100, 181, 246, 0.3);
+}
+
+[data-theme="aero"] .status-bar {
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background: rgba(20, 20, 35, 0.7);
+}
+
+/* TEMA: Windows 11 - Diseño Auténtico con Fondo Bloom */
+[data-theme="win11"] {
+    --bg-color: #1e3a5f;
+    --editor-bg-color: #ffffff;
+    --text-color: #202020;
+    --border-color: #d1d1d1;
+    --menu-bg-color: #f3f3f3;
+    --menu-hover-bg-color: #e5e5e5;
+    --dropdown-bg-color: #ffffff;
+    --dropdown-hover-bg-color: #f5f5f5;
+    --dropdown-text-color: #202020;
+    --dropdown-shortcut-text-color: #666666;
+    --icon-color: #0067c0;
+    --separator-color: #e0e0e0;
+    --modal-bg-color: #ffffff;
+    --modal-header-bg-color: #f3f3f3;
+    --modal-footer-bg-color: #f3f3f3;
+    --modal-overlay-bg-color: rgba(0, 0, 0, 0.4);
+    --button-primary-bg-color: #0067c0;
+    --button-primary-text-color: #ffffff;
+    --ruler-bg-color: #f1f5f9;
+    --ruler-text-color: #475569;
+    --ruler-mark-1-color: #94a3b8;
+    --ruler-mark-2-color: #64748b;
+    --ruler-mark-3-color: #334155;
+    --indent-marker-bg-color: #0067c0;
+    --indent-marker-border-color: #005499;
+    --win11-accent: #0067c0;
+    --win11-title-bar: #eff4f9;
+}
+
+/* Fondo icónico Bloom de Windows 11 */
+[data-theme="win11"] body {
+    background:
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(99, 179, 237, 0.6) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 70% 60%, rgba(129, 140, 248, 0.5) 0%, transparent 50%),
+        radial-gradient(ellipse 50% 50% at 50% 80%, rgba(217, 119, 186, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 40% 30% at 80% 30%, rgba(251, 191, 36, 0.3) 0%, transparent 50%),
+        linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+    background-attachment: fixed;
+}
+
+/* Contenedor con estilo de ventana Windows 11 */
+[data-theme="win11"] .editor-container {
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.08),
+        0 8px 24px rgba(0, 0, 0, 0.15),
+        0 16px 48px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* Barra de menú estilo Windows 11 moderna */
+[data-theme="win11"] .menu-bar {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 4px 16px;
+    position: relative;
+    gap: 2px;
+}
+
+
+/* Pestañas de menú con colores atractivos */
+[data-theme="win11"] .menu-button {
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    color: #334155;
+    transition: all 0.15s ease;
+    position: relative;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+/* Hover con gradiente azul suave */
+[data-theme="win11"] .menu-button:hover {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-color: #bfdbfe;
+    color: #1e40af;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+}
+
+/* Estado activo con acento azul */
+[data-theme="win11"] .menu-button:active,
+[data-theme="win11"] .menu-button.active {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-color: #93c5fd;
+    color: #1d4ed8;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Indicador de acento inferior para pestaña activa */
+[data-theme="win11"] .menu-button.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+    border-radius: 3px 3px 0 0;
+}
+
+/* Dropdowns estilo Windows 11 */
+[data-theme="win11"] .dropdown-menu {
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+    background: #ffffff;
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.08),
+        0 16px 32px rgba(0, 0, 0, 0.12);
+    padding: 4px;
+    min-width: 240px;
+}
+
+/* Alinear dropdowns de los últimos menús a la derecha para que no se salgan */
+[data-theme="win11"] .menu-item:last-child .dropdown-menu,
+[data-theme="win11"] .menu-item:nth-last-child(2) .dropdown-menu,
+[data-theme="win11"] .menu-item:nth-last-child(3) .dropdown-menu {
+    left: auto;
+    right: 0;
+}
+
+[data-theme="win11"] .dropdown-item {
+    border-radius: 4px;
+    margin: 2px 0;
+    padding: 8px 12px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 13px;
+    transition: background-color 0.08s ease;
+    position: relative;
+    padding-left: 16px;
+}
+
+[data-theme="win11"] .dropdown-item:hover {
+    background-color: #f5f5f5;
+}
+
+[data-theme="win11"] .dropdown-item:active {
+    background-color: #ebebeb;
+}
+
+/* Indicador de selección azul lateral */
+[data-theme="win11"] .dropdown-item::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%) scaleY(0);
+    width: 3px;
+    height: 16px;
+    background: var(--win11-accent);
+    border-radius: 2px;
+    transition: transform 0.12s ease;
+}
+
+[data-theme="win11"] .dropdown-item:hover::before {
+    transform: translateY(-50%) scaleY(1);
+}
+
+/* Submenús */
+[data-theme="win11"] .submenu {
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.08),
+        0 16px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Toolbar estilo Windows 11 moderno */
+[data-theme="win11"] .toolbar {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 16px;
+    gap: 8px;
+}
+
+[data-theme="win11"] .toolbar-button {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    transition: all 0.12s ease;
+}
+
+[data-theme="win11"] .toolbar-button:hover {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-color: #7dd3fc;
+    box-shadow: 0 2px 6px rgba(14, 165, 233, 0.15);
+}
+
+[data-theme="win11"] .toolbar-button:active {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    border-color: #38bdf8;
+}
+
+[data-theme="win11"] .toolbar-button i {
+    color: #0369a1;
+    font-size: 15px;
+}
+
+[data-theme="win11"] .toolbar-select {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    padding: 6px 12px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    transition: all 0.12s ease;
+    cursor: pointer;
+}
+
+[data-theme="win11"] .toolbar-select:hover {
+    border-color: #94a3b8;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+[data-theme="win11"] .toolbar-select:focus {
+    border-color: #0ea5e9;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+/* Separador de toolbar */
+[data-theme="win11"] .toolbar-separator {
+    background: #e0e0e0;
+    width: 1px;
+    margin: 0 8px;
+}
+
+/* Color picker estilo Windows */
+[data-theme="win11"] .toolbar-color-picker {
+    border-radius: 4px;
+}
+
+[data-theme="win11"] .toolbar-color-picker:hover {
+    background-color: #e5e5e5;
+}
+
+/* Modales estilo diálogo Windows 11 */
+[data-theme="win11"] .modal-content {
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    background: #ffffff;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.18),
+        0 24px 64px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="win11"] .modal-header {
+    background: #f9f9f9;
+    border-bottom: 1px solid #e5e5e5;
+    border-radius: 8px 8px 0 0;
+    padding: 16px;
+}
+
+[data-theme="win11"] .modal-header h2 {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: #202020;
+}
+
+[data-theme="win11"] .modal-footer {
+    background: #f9f9f9;
+    border-top: 1px solid #e5e5e5;
+    border-radius: 0 0 8px 8px;
+    padding: 12px 16px;
+}
+
+/* Botones estilo Windows 11 */
+[data-theme="win11"] .modal-btn {
+    border-radius: 4px;
+    border: 1px solid #d5d5d5;
+    background: #ffffff;
+    padding: 8px 24px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.08s ease;
+}
+
+[data-theme="win11"] .modal-btn:hover {
+    background: #f5f5f5;
+    border-color: #c0c0c0;
+}
+
+[data-theme="win11"] .modal-btn:active {
+    background: #e5e5e5;
+}
+
+[data-theme="win11"] .modal-btn.primary {
+    background: var(--win11-accent);
+    border-color: var(--win11-accent);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+[data-theme="win11"] .modal-btn.primary:hover {
+    background: #0078d4;
+    border-color: #0078d4;
+}
+
+[data-theme="win11"] .modal-btn.primary:active {
+    background: #005a9e;
+    border-color: #005a9e;
+}
+
+/* Barra de estado estilo Windows */
+[data-theme="win11"] .status-bar {
+    background: #f3f3f3;
+    border-top: 1px solid #e5e5e5;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 12px;
+    color: #666666;
+    padding: 4px 12px;
+}
+
+/* Editor área de documento */
+[data-theme="win11"] .editor {
+    background: #ffffff;
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+}
+
+/* Editor body con fondo claro */
+[data-theme="win11"] .editor-body {
+    background: #e8e8e8;
+}
+
+/* Reglas estilo Office/Windows 11 - NO sobrescribir background-image */
+[data-theme="win11"] .ruler-h {
+    background-color: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+[data-theme="win11"] .ruler-v {
+    background-color: #f1f5f9;
+    border-right: 1px solid #cbd5e1;
+}
+
+[data-theme="win11"] .ruler-h::before {
+    background-color: #e2e8f0;
+    border-right: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+[data-theme="win11"] .ruler-numbers-h span,
+[data-theme="win11"] .ruler-numbers-v span {
+    color: #475569;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-weight: 600;
+}
+
+/* Marcadores de sangría estilo Windows */
+[data-theme="win11"] .indent-marker {
+    background-color: #3b82f6;
+    border-color: #1d4ed8;
+}
+
+[data-theme="win11"] .margin-marker {
+    background-color: #3b82f6;
+    border-color: #1d4ed8;
+}
+
+/* TEMA: Ayarachi Inca - Mejorado con colores andinos vibrantes */
+[data-theme="ayarachi"] {
+    --bg-color: #2d1b18;
+    --editor-bg-color: #faf3e0;
+    --text-color: #2d1810;
+    --border-color: #d4a853;
+    --menu-bg-color: linear-gradient(180deg, #8b4513 0%, #6b3410 100%);
+    --menu-hover-bg-color: #d4a853;
+    --dropdown-bg-color: #faf3e0;
+    --dropdown-hover-bg-color: #f0e4c8;
+    --dropdown-text-color: #2d1810;
+    --dropdown-shortcut-text-color: #6b5344;
+    --icon-color: #d4a853;
+    --separator-color: #c89c5b;
+    --modal-bg-color: #faf3e0;
+    --modal-header-bg-color: linear-gradient(180deg, #8b4513 0%, #6b3410 100%);
+    --modal-footer-bg-color: #8b4513;
+    --modal-overlay-bg-color: rgba(30, 15, 10, 0.8);
+    --button-primary-bg-color: #d4a853;
+    --button-primary-text-color: #2d1810;
+    --ruler-bg-color: #f5e6c8;
+    --ruler-text-color: #8b5a3b;
+    --ruler-mark-1-color: #d4c4a8;
+    --ruler-mark-2-color: #c89c5b;
+    --ruler-mark-3-color: #a67c52;
+    --indent-marker-bg-color: #d4a853;
+    --indent-marker-border-color: #b8860b;
+}
+
+[data-theme="ayarachi"] body {
+    background: linear-gradient(135deg, #2d1b18 0%, #4a2c2a 50%, #2d1b18 100%);
+    background-image: url('fondos-temas/ayarachi.png');
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+[data-theme="ayarachi"] .menu-bar {
+    background: linear-gradient(180deg, #8b4513 0%, #6b3410 100%);
+    border-bottom: 3px solid #d4a853;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="ayarachi"] .toolbar {
+    background: linear-gradient(180deg, #a0522d 0%, #8b4513 100%);
+    border-bottom: 2px solid #d4a853;
+}
+
+[data-theme="ayarachi"] .modal-header {
+    background: linear-gradient(180deg, #8b4513 0%, #6b3410 100%);
+    border-bottom: 3px solid #d4a853;
+}
+
+[data-theme="ayarachi"] .modal-footer {
+    background: linear-gradient(180deg, #6b3410 0%, #8b4513 100%);
+    border-top: 2px solid #d4a853;
+}
+
+[data-theme="ayarachi"] .menu-button,
+[data-theme="ayarachi"] .modal-header h2 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: #fdf6e3;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="ayarachi"] .menu-button:hover {
+    background: #d4a853;
+    color: #2d1810;
+    text-shadow: none;
+}
+
+[data-theme="ayarachi"] .dropdown-menu {
+    border: 2px solid #d4a853;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    background: #faf3e0;
+}
+
+[data-theme="ayarachi"] .dropdown-item {
+    color: #2d1810 !important;
+}
+
+[data-theme="ayarachi"] .dropdown-item:hover {
+    background: linear-gradient(90deg, #f0e4c8 0%, #e8d9b7 100%);
+    color: #2d1810 !important;
+}
+
+[data-theme="ayarachi"] .toolbar-button,
+[data-theme="ayarachi"] .toolbar-select {
+    background: #faf3e0;
+    border: 1px solid #c89c5b;
+}
+
+[data-theme="ayarachi"] .toolbar-button i {
+    color: #8b4513;
+}
+
+[data-theme="ayarachi"] .toolbar-button:hover,
+[data-theme="ayarachi"] .toolbar-select:hover {
+    background: linear-gradient(180deg, #f5e6c8 0%, #e8d9b7 100%);
+    border-color: #d4a853;
+}
+
+[data-theme="ayarachi"] .editor-container {
+    border: 4px solid #d4a853;
+    box-shadow: 0 0 30px rgba(212, 168, 83, 0.3), 0 8px 24px rgba(0, 0, 0, 0.4);
+    border-radius: 4px;
+}
+
+[data-theme="ayarachi"] .status-bar {
+    background: linear-gradient(180deg, #6b3410 0%, #5a2d0e 100%);
+    border-top: 2px solid #d4a853;
+    color: #fdf6e3;
+}
+
+[data-theme="ayarachi"] .modal-btn {
+    border: 2px solid #c89c5b;
+}
+
+[data-theme="ayarachi"] .modal-btn.primary {
+    background: linear-gradient(180deg, #d4a853 0%, #c89c5b 100%);
+    border-color: #b8860b;
+    box-shadow: 0 2px 8px rgba(212, 168, 83, 0.3);
+}
+
+[data-theme="ayarachi"] .modal-btn.primary:hover {
+    background: linear-gradient(180deg, #e0b863 0%, #d4a853 100%);
+}
+
+/* ESTILOS GENERALES */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Transiciones suaves para todos los elementos que cambian de color con el tema */
+.menu-bar,
+.toolbar,
+.editor,
+.modal-content,
+.dropdown-menu,
+.ruler-h,
+.ruler-v,
+.status-bar,
+.toolbar-button,
+.toolbar-select,
+.modal-btn {
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+
+/* Estilo global durante el arrastre de sangría */
+body.is-dragging {
+    cursor: ew-resize;
+    user-select: none;
+    /* Evita la selección de texto accidental */
+}
+
+/* CONTENEDOR DEL EDITOR */
+.editor-container {
+    width: 90%;
+    max-width: 850px;
+    background-color: var(--editor-bg-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    /* overflow: hidden se movió a .editor-main-area */
+}
+
+/* BARRA DE MENÚ */
+.menu-bar {
+    padding: 4px 12px;
+    background-color: var(--menu-bg-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    gap: 5px;
+    font-size: 14px;
+    position: relative;
+    /* Necesario para que z-index funcione */
+    z-index: 10;
+    /* Asegura que la barra de menú y sus dropdowns estén por encima de otros elementos */
+}
+
+.menu-item {
+    position: relative;
+}
+
+.menu-button {
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 4px;
+    user-select: none;
+    color: var(--text-color);
+}
+
+.menu-button:hover,
+.menu-button.active {
+    background-color: var(--menu-hover-bg-color);
+}
+
+/* MENÚS DESPLEGABLES */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--dropdown-bg-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    padding: 5px 0;
+    z-index: 9999;
+    min-width: 240px;
+    isolation: isolate;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+/* Alinear dropdowns de los últimos menús a la derecha para que no se salgan de pantalla */
+.menu-item:last-child .dropdown-menu,
+.menu-item:nth-last-child(2) .dropdown-menu,
+.menu-item:nth-last-child(3) .dropdown-menu {
+    left: auto;
+    right: 0;
+}
+
+.dropdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px;
+    font-size: 14px;
+    color: var(--dropdown-text-color);
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+}
+
+.dropdown-item:hover {
+    background-color: var(--dropdown-hover-bg-color);
+    color: var(--dropdown-text-color);
+}
+
+/* Asegurar que TODOS los textos del submenú de temas sean legibles */
+.submenu .dropdown-item {
+    color: #333333 !important;
+}
+
+.submenu .dropdown-item:hover {
+    color: #000000 !important;
+}
+
+.dropdown-item:hover .shortcut,
+.dropdown-item:hover i {
+    color: var(--dropdown-shortcut-text-color);
+}
+
+.dropdown-item i {
+    margin-right: 12px;
+    width: 18px;
+    text-align: center;
+    color: var(--icon-color);
+}
+
+.dropdown-menu hr {
+    margin: 4px 0;
+    border: 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.shortcut {
+    color: var(--dropdown-shortcut-text-color);
+    font-size: 12px;
+}
+
+/* SUBMENÚS */
+.dropdown-item.has-submenu {
+    position: relative;
+}
+
+.dropdown-item i.fa-chevron-right {
+    font-size: 10px;
+    color: var(--dropdown-shortcut-text-color);
+    margin-left: auto;
+    padding-left: 15px;
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: -6px;
+    left: 100%;
+    background-color: var(--dropdown-bg-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    padding: 5px 0;
+    min-width: 220px;
+    z-index: 10000;
+}
+
+.dropdown-item.has-submenu:hover>.submenu {
+    display: block;
+}
+
+.table-grid-submenu {
+    padding: 10px;
+    min-width: auto;
+}
+
+.table-grid-picker {
+    display: grid;
+    grid-template-columns: repeat(10, 20px);
+    gap: 3px;
+}
+
+.table-grid-picker div {
+    width: 20px;
+    height: 20px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.table-grid-picker div.highlight {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.table-grid-size {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* VISTA PREVIA DE TEMAS */
+.theme-preview-container {
+    width: 32px;
+    height: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    margin-left: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--dropdown-bg-color);
+}
+
+.theme-preview-container>div {
+    width: 28px;
+    height: 20px;
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.theme-preview-container>div::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    /* Simula una barra de título */
+}
+
+/* Previews de Temas - Mejoradas */
+
+/* Tema Claro */
+.theme-preview-light {
+    background: linear-gradient(180deg, #ffffff 0%, #f0f2f5 100%);
+    position: relative;
+}
+
+.theme-preview-light::before {
+    background: linear-gradient(90deg, #fafbfc 0%, #e8f0fe 100%);
+}
+
+.theme-preview-light::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 2px;
+    background: linear-gradient(90deg, #5865f2 0%, #7c3aed 100%);
+    top: 10px;
+    left: 6px;
+    border-radius: 1px;
+    box-shadow: 0 3px 0 #1a1a2e, 0 6px 0 rgba(26, 26, 46, 0.5);
+}
+
+/* Tema Oscuro */
+.theme-preview-dark {
+    background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+    position: relative;
+}
+
+.theme-preview-dark::before {
+    background: linear-gradient(90deg, #21262d 0%, #30363d 100%);
+}
+
+.theme-preview-dark::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 2px;
+    background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 100%);
+    top: 10px;
+    left: 6px;
+    border-radius: 1px;
+    box-shadow: 0 3px 0 #e6edf3, 0 6px 0 rgba(230, 237, 243, 0.5);
+}
+
+/* Tema Windows XP */
+.theme-preview-xp {
+    background: #ffffff;
+    position: relative;
+    border: 1px solid #003c74;
+}
+
+.theme-preview-xp::before {
+    background: linear-gradient(180deg, #0a58ca 0%, #0043a8 50%, #0054e3 100%);
+    height: 7px;
+}
+
+.theme-preview-xp::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    width: 8px;
+    height: 4px;
+    background: linear-gradient(180deg, #3c9a3c 0%, #2d7d2d 100%);
+    border-radius: 1px;
+}
+
+/* Tema Aero Linux */
+.theme-preview-aero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 1px solid rgba(100, 181, 246, 0.3);
+    position: relative;
+}
+
+.theme-preview-aero::before {
+    background: rgba(20, 20, 35, 0.8);
+    backdrop-filter: blur(2px);
+}
+
+.theme-preview-aero::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 2px;
+    background: linear-gradient(90deg, #64b5f6 0%, #42a5f5 100%);
+    top: 10px;
+    left: 6px;
+    border-radius: 1px;
+    box-shadow: 0 0 4px rgba(100, 181, 246, 0.5);
+}
+
+/* Tema Windows 11 */
+.theme-preview-win11 {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
+    position: relative;
+    border-radius: 3px;
+}
+
+.theme-preview-win11::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: rgba(248, 248, 248, 0.9);
+    border-radius: 3px 3px 0 0;
+}
+
+.theme-preview-win11::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    width: 6px;
+    height: 6px;
+    background: #0078d4;
+    border-radius: 2px;
+}
+
+/* Tema Ayarachi Inca */
+.theme-preview-ayarachi {
+    background: linear-gradient(180deg, #faf3e0 0%, #f5e6c8 100%);
+    position: relative;
+    border: 1px solid #d4a853;
+}
+
+.theme-preview-ayarachi::before {
+    background: linear-gradient(90deg, #8b4513 0%, #6b3410 100%);
+    height: 7px;
+}
+
+.theme-preview-ayarachi::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #d4a853;
+    top: 10px;
+    left: 12px;
+    border-radius: 50%;
+    box-shadow: -6px 0 0 #d4a853, 6px 0 0 #d4a853;
+}
+
+/* BARRA DE HERRAMIENTAS */
+.toolbar {
+    padding: 8px 12px;
+    background-color: var(--editor-bg-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.toolbar-button,
+.toolbar-select {
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 5px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-color);
+}
+
+.toolbar-button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toolbar-button:hover,
+.toolbar-select:hover {
+    background-color: var(--menu-hover-bg-color);
+    border-color: var(--border-color);
+}
+
+.toolbar-select option {
+    background-color: var(--dropdown-bg-color);
+    color: var(--dropdown-text-color);
+}
+
+
+.toolbar-button i {
+    font-size: 16px;
+    color: var(--icon-color);
+}
+
+.toolbar-separator {
+    width: 1px;
+    height: 20px;
+    background-color: var(--separator-color);
+    margin: 0 5px;
+}
+
+.toolbar-color-picker {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.toolbar-color-picker:hover {
+    background-color: var(--menu-hover-bg-color);
+    border-color: var(--border-color);
+}
+
+.toolbar-color-picker input[type="color"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* CONTENEDOR PRINCIPAL DEL EDITOR (CON REGLAS) */
+.editor-main-area {
+    position: relative;
+    overflow: hidden;
+    /* Mantenemos los bordes redondeados del contenedor principal */
+    border-radius: 0 0 6px 6px;
+}
+
+.editor-body {
+    display: flex;
+    background-color: var(--bg-color);
+    padding: 20px 0;
+    justify-content: center;
+    overflow: auto;
+    max-height: 70vh;
+}
+
+/* Cuando el cuerpo del editor tiene una imagen, el editor se vuelve semitransparente */
+.editor-body[style*="background-image"] .editor {
+    background-color: rgba(255, 255, 255, 0.85);
+    /* Blanco semitransparente */
+}
+
+
+/* ESTILOS PARA LAS REGLAS */
+.ruler-h,
+.ruler-v {
+    background-color: var(--ruler-bg-color);
+    color: var(--ruler-text-color);
+    font-size: 10px;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    background-repeat: repeat;
+}
+
+.ruler-h {
+    height: 25px;
+    border-bottom: 1px solid var(--border-color);
+    background-image:
+        repeating-linear-gradient(to right, var(--ruler-mark-1-color), var(--ruler-mark-1-color) 1px, transparent 1px, transparent 3.78px),
+        repeating-linear-gradient(to right, var(--ruler-mark-2-color), var(--ruler-mark-2-color) 1px, transparent 1px, transparent 18.9px),
+        repeating-linear-gradient(to right, var(--ruler-mark-3-color), var(--ruler-mark-3-color) 1px, transparent 1px, transparent 37.8px);
+    background-repeat: repeat-x;
+    background-position: 25px center, 25px center, 25px center;
+    background-size: auto 4px, auto 7px, auto 12px;
+}
+
+.ruler-v {
+    width: 25px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border-color);
+    background-image:
+        repeating-linear-gradient(to bottom, var(--ruler-mark-1-color), var(--ruler-mark-1-color) 1px, transparent 1px, transparent 3.78px),
+        repeating-linear-gradient(to bottom, var(--ruler-mark-2-color), var(--ruler-mark-2-color) 1px, transparent 1px, transparent 18.9px),
+        repeating-linear-gradient(to bottom, var(--ruler-mark-3-color), var(--ruler-mark-3-color) 1px, transparent 1px, transparent 37.8px);
+    background-repeat: repeat-y;
+    background-position: center 0, center 0, center 0;
+    background-size: 4px auto, 7px auto, 12px auto;
+}
+
+.ruler-numbers-h,
+.ruler-numbers-v {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ruler-numbers-h span,
+.ruler-numbers-v span {
+    position: absolute;
+    color: var(--ruler-mark-3-color);
+    font-size: 10px;
+}
+
+.ruler-numbers-h span {
+    top: 2px;
+}
+
+.ruler-numbers-v span {
+    left: 4px;
+}
+
+.ruler-h::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 25px;
+    height: 25px;
+    background-color: var(--ruler-bg-color);
+    border-right: 1px solid var(--border-color);
+}
+
+/* Marcadores de Sangría en la Regla */
+.indent-marker {
+    position: absolute;
+    cursor: ew-resize;
+    z-index: 5;
+    background-color: var(--indent-marker-bg-color);
+    border: 1px solid var(--indent-marker-border-color);
+    box-sizing: border-box;
+}
+
+#indent-first-line {
+    top: 1px;
+    width: 14px;
+    height: 10px;
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%);
+    transform: translateX(-50%);
+}
+
+#indent-hanging {
+    top: 11px;
+    width: 14px;
+    height: 10px;
+    clip-path: polygon(0 50%, 50% 0, 100% 50%, 100% 100%, 0 100%);
+    transform: translateX(-50%);
+}
+
+#indent-left {
+    top: 21px;
+    width: 14px;
+    height: 4px;
+    transform: translateX(-50%);
+}
+
+#indent-right {
+    top: 1px;
+    width: 14px;
+    height: 10px;
+    clip-path: polygon(0 50%, 50% 0, 100% 50%, 100% 100%, 0 100%);
+    transform: translateX(-50%) rotate(180deg);
+    right: 0;
+}
+
+/* Marcadores de Margen en la Regla Vertical */
+.margin-marker {
+    position: absolute;
+    cursor: ns-resize;
+    z-index: 10;
+    background-color: var(--indent-marker-bg-color);
+    border: 1px solid var(--indent-marker-border-color);
+    box-sizing: border-box;
+    width: 10px;
+    height: 14px;
+    left: 1px;
+    clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+    transform: translateY(-50%);
+}
+
+/* ÁREA DEL EDITOR */
+.editor {
+    padding: 20px;
+    outline: none;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-y: auto;
+    background-color: var(--editor-bg-color);
+    color: var(--text-color);
+    width: 100%;
+    min-height: 400px;
+    box-sizing: border-box;
+    --editor-padding-top: 20px;
+}
+
+.editor.page-view {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--border-color);
+    padding: 2.54cm;
+    --editor-padding-top: 2.54cm;
+    box-sizing: content-box;
+    min-height: auto;
+    overflow: hidden;
+}
+
+.editor.page-A4 {
+    width: 21cm;
+    height: 29.7cm;
+}
+
+.editor.page-Letter {
+    width: 21.59cm;
+    height: 27.94cm;
+}
+
+.editor.page-Legal {
+    width: 21.59cm;
+    height: 35.56cm;
+}
+
+.editor.page-A5 {
+    width: 14.8cm;
+    height: 21cm;
+}
+
+@media print {
+    body {
+        background-color: #fff;
+    }
+
+    .editor-container {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .menu-bar,
+    .toolbar,
+    .status-bar,
+    .ruler-h,
+    .ruler-v {
+        display: none;
+    }
+
+    .editor-body {
+        display: block;
+        padding: 0;
+        max-height: none;
+    }
+
+    .editor-body {
+        background-image: none !important;
+    }
+
+    .editor {
+        box-shadow: none;
+        border: none;
+        width: auto;
+        height: auto;
+        overflow: visible;
+    }
+
+    .editor {
+        background-image: none !important;
+        -webkit-print-color-adjust: exact;
+        /* Necesario en algunos navegadores para forzar estilos */
+        print-color-adjust: exact;
+    }
+}
+
+/* Estilos predefinidos */
+.editor .style-title {
+    font-family: 'Georgia', serif;
+    font-size: 24px;
+    color: #2c3e50;
+    border-bottom: 2px solid #bdc3c7;
+    padding-bottom: 5px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.editor .style-subtitle {
+    font-family: 'Arial', sans-serif;
+    font-size: 18px;
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+.editor .style-code {
+    font-family: 'Courier New', monospace;
+    background-color: #ecf0f1;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    padding: 10px;
+    display: block;
+    white-space: pre-wrap;
+}
+
+/* Estilo Cita */
+.editor .style-quote {
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #555555;
+    border-left: 4px solid #3498db;
+    padding-left: 20px;
+    margin: 15px 0;
+    background-color: #f8fafc;
+    padding: 15px 20px;
+    border-radius: 0 6px 6px 0;
+}
+
+.editor .style-quote::before {
+    content: '"';
+    font-size: 40px;
+    color: #3498db;
+    font-family: serif;
+    display: block;
+    margin-bottom: -20px;
+    line-height: 1;
+}
+
+/* Estilo Nota */
+.editor .style-note {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border: 1px solid #64b5f6;
+    border-left: 4px solid #2196f3;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin: 15px 0;
+    color: #1565c0;
+    position: relative;
+}
+
+.editor .style-note::before {
+    content: '📝 Nota';
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #1976d2;
+}
+
+/* Estilo Aviso/Warning */
+.editor .style-warning {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    border: 1px solid #ffb74d;
+    border-left: 4px solid #ff9800;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin: 15px 0;
+    color: #e65100;
+    position: relative;
+}
+
+.editor .style-warning::before {
+    content: '⚠️ Aviso';
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #f57c00;
+}
+
+/* BARRA DE ESTADO */
+.status-bar {
+    padding: 5px 12px;
+    background-color: var(--menu-bg-color);
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    color: var(--dropdown-shortcut-text-color);
+    text-align: right;
+}
+
+/* ESTILOS DEL MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-overlay-bg-color);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--modal-bg-color);
+    width: 80%;
+    max-width: 700px;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--modal-header-bg-color);
+}
+
+.modal-header h2 {
+    font-size: 16px;
+    margin: 0;
+    color: var(--text-color);
+}
+
+.close-button {
+    color: #aaa;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: var(--text-color);
+}
+
+#sourceCodeTextarea {
+    width: 100%;
+    height: 400px;
+    border: none;
+    resize: vertical;
+    padding: 10px;
+    box-sizing: border-box;
+    font-family: monospace;
+    font-size: 14px;
+    outline: none;
+    background-color: var(--editor-bg-color);
+    color: var(--text-color);
+}
+
+.modal-footer {
+    padding: 10px 16px;
+    background-color: var(--modal-footer-bg-color);
+    border-top: 1px solid var(--border-color);
+    text-align: right;
+}
+
+.modal-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-left: 5px;
+    background-color: var(--editor-bg-color);
+    color: var(--text-color);
+}
+
+.modal-btn.primary {
+    background-color: var(--button-primary-bg-color);
+    color: var(--button-primary-text-color);
+    border-color: var(--button-primary-bg-color);
+}
+
+/* Estilos específicos para el visor de PDF */
+.pdf-viewer-tools {
+    padding: 8px 12px;
+    background-color: var(--modal-header-bg-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pdf-viewer-tools .toolbar-button.active {
+    background-color: var(--menu-hover-bg-color);
+    border: 1px solid var(--border-color);
+}
+
+.pdf-viewer-body {
+    position: relative;
+    flex-grow: 1;
+    overflow: auto;
+    background: #525659;
+    text-align: center;
+    padding: 10px;
+}
+
+.pdf-canvas {
+    /* position: absolute; ya no es necesario con el nuevo contenedor */
+    /* top: 10px; */
+    /* left: 50%; */
+    /* transform: translateX(-50%); */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+#annotationCanvas {
+    position: absolute;
+    /* El canvas de anotación se superpone */
+    z-index: 1;
+}
+
+/* ================================================
+   ESTILOS RESPONSIVE - TABLETS Y MÓVILES
+   ================================================ */
+
+/* TABLETS - Pantallas hasta 1024px */
+@media screen and (max-width: 1024px) {
+    .editor-container {
+        margin: 10px;
+        border-radius: 8px;
+    }
+
+    .editor.page-view {
+        padding: 1.5cm;
+        --editor-padding-top: 1.5cm;
+    }
+
+    .toolbar {
+        padding: 6px 10px;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .toolbar-select {
+        min-width: 100px;
+        font-size: 12px;
+    }
+
+    .menu-button i {
+        display: none;
+    }
+}
+
+/* MÓVILES GRANDES - Pantallas hasta 768px */
+@media screen and (max-width: 768px) {
+    .editor-container {
+        margin: 5px;
+        border-radius: 6px;
+    }
+
+    /* Barra de menú: ocultar iconos, texto más pequeño */
+    .menu-bar {
+        padding: 4px 8px;
+        gap: 2px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu-button {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .menu-button i {
+        display: none;
+    }
+
+    /* Dropdown más ancho en móvil */
+    .dropdown-menu {
+        min-width: 200px;
+        font-size: 13px;
+    }
+
+    /* Toolbar: reorganizar para móvil */
+    .toolbar {
+        padding: 8px;
+        gap: 4px;
+        justify-content: center;
+    }
+
+    .toolbar-button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .toolbar-select {
+        min-width: 80px;
+        padding: 4px 6px;
+        font-size: 11px;
+    }
+
+    .toolbar-separator {
+        display: none;
+    }
+
+    /* Ocultar reglas en móvil */
+    .ruler-h,
+    .ruler-v {
+        display: none;
+    }
+
+    /* Editor a pantalla completa */
+    .editor-body {
+        padding: 10px;
+        max-height: 60vh;
+    }
+
+    .editor {
+        padding: 15px;
+        font-size: 14px;
+        min-height: 300px;
+    }
+
+    .editor.page-view {
+        width: 100% !important;
+        height: auto !important;
+        padding: 1cm;
+        --editor-padding-top: 1cm;
+        box-sizing: border-box;
+    }
+
+    /* Status bar */
+    .status-bar {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+
+    /* Modales responsive */
+    .modal-content {
+        width: 95%;
+        max-width: 100%;
+        margin: 10px;
+    }
+}
+
+/* MÓVILES PEQUEÑOS - Pantallas hasta 480px */
+@media screen and (max-width: 480px) {
+    .editor-container {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    /* Menu bar muy compacto */
+    .menu-bar {
+        padding: 4px;
+        gap: 1px;
+    }
+
+    .menu-button {
+        padding: 5px 6px;
+        font-size: 11px;
+    }
+
+    /* Ocultar algunos menús menos usados */
+    .menu-bar .menu-item:nth-child(n+6) {
+        display: none;
+    }
+
+    /* Mostrar botón de menú hamburguesa (si existe) */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Toolbar mínimo */
+    .toolbar {
+        padding: 6px;
+        gap: 3px;
+    }
+
+    .toolbar-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .toolbar-button i {
+        font-size: 14px;
+    }
+
+    /* Ocultar selectores de formato en pantallas muy pequeñas */
+    .toolbar-select[data-command="formatBlock"],
+    .toolbar-select[data-command="fontName"] {
+        display: none;
+    }
+
+    /* Editor */
+    .editor-body {
+        padding: 5px;
+        max-height: 55vh;
+    }
+
+    .editor {
+        padding: 12px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .editor.page-view {
+        padding: 0.5cm;
+        --editor-padding-top: 0.5cm;
+    }
+
+    /* Dropdown ocupa todo el ancho */
+    .dropdown-menu {
+        position: fixed;
+        left: 5px !important;
+        right: 5px !important;
+        width: auto !important;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .submenu {
+        position: fixed;
+        left: 5px !important;
+        right: 5px !important;
+        top: auto !important;
+        width: auto !important;
+    }
+
+    /* Modal a pantalla completa */
+    .modal-content {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        margin: 0;
+    }
+
+    .modal-header {
+        border-radius: 0;
+    }
+
+    .modal-footer {
+        border-radius: 0;
+    }
+}
+
+/* Orientación horizontal en móviles */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+    .editor-body {
+        max-height: 45vh;
+    }
+
+    .menu-bar {
+        padding: 2px 8px;
+    }
+
+    .toolbar {
+        padding: 4px 8px;
+    }
+}
+
+/* Ajustes para touch */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Aumentar tamaño de elementos táctiles */
+    .toolbar-button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .dropdown-item {
+        padding: 12px 15px;
+    }
+
+    .menu-button {
+        padding: 10px 12px;
+    }
+
+    /* Eliminar efectos hover en touch */
+    .toolbar-button:hover,
+    .menu-button:hover,
+    .dropdown-item:hover {
+        transition: none;
+    }
+}
